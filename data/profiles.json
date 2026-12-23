@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1798043388912",
+    "name": "Dana Kassymova",
+    "email": "dana.k@astanait.edu.kz",
+    "title": "Frontend Developer",
+    "biography": "Building modern web apps with React and Node.js.",
+    "skills": [
+      "JavaScript",
+      "React",
+      "CSS"
+    ]
+  }
+]
