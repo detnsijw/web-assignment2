@@ -85,56 +85,44 @@ Assignment 2 WEB/
 ### Step 1: Project Initialization and Server Startup
 Initialized the Node.js project (`npm init -y`), installed Express (`npm install express`), and configured `app.js` with `express.json()`, a custom request logger middleware, modular routes, and centralized error handlers on port `3000`.
 
-![Server Startup](.2026-12-23_21-28-38.png)
-
 ---
 
 ### Step 2: Retrieve All Profiles (`GET /api/profiles`)
 Sent a `GET` request to `http://localhost:3000/api/profiles`. The server returned `200 OK` along with the total record count and array of stored profiles.
 
-![GET All Profiles](./screenshots/step2_get_all_profiles.png)
 
 ---
 
 ### Step 3: Create a New Profile (`POST /api/profiles` — Valid Request)
 Sent a `POST` request with a valid JSON payload (`name`, `email`, `title`, `biography`, `skills`). The validation middleware passed the request to the controller, returning `201 Created` and the newly generated profile object.
 
-![POST Create Profile](./screenshots/step3_create_profile.png)
-
----
 
 ### Step 4: Retrieve a Specific Profile (`GET /api/profiles/:id`)
 Sent a `GET` request with an existing profile ID (`http://localhost:3000/api/profiles/1`). The server returned `200 OK` and the matching profile JSON object.
 
-![GET Profile By ID](./screenshots/step4_get_profile_by_id.png)
 
 ---
 
 ### Step 5: Update an Existing Profile (`PUT /api/profiles/:id`)
 Sent a `PUT` request to `http://localhost:3000/api/profiles/1` with updated profile information. After passing validation, the server updated `profiles.json` and returned `200 OK`.
 
-![PUT Update Profile](./screenshots/step5_update_profile.png)
 
 ---
 
 ### Step 6: Input Validation Error (`POST /api/profiles` — 400 Bad Request)
 Sent a `POST` request missing required fields (`email` and `biography`). The `validateProfile` middleware intercepted the request and returned `400 Bad Request` with a descriptive JSON error message.
 
-![POST Validation Error 400](./screenshots/step6_validation_error_400.png)
 
 ---
 
 ### Step 7: Nonexistent Resource & Unknown Route (`404 Not Found`)
 Tested `GET /api/profiles/99999` (nonexistent ID) and `GET /api/unknown` (unregistered endpoint). Both returned structured `404 Not Found` JSON error responses.
 
-![GET Not Found 404](./screenshots/step7_not_found_404.png)
-
 ---
 
 ### Step 8: Delete a Profile (`DELETE /api/profiles/:id`)
 Sent a `DELETE` request to `http://localhost:3000/api/profiles/1`. The server removed the profile from storage and returned `200 OK` with a confirmation message.
 
-![DELETE Profile](./screenshots/step8_delete_profile.png)
 
 ---
 
